@@ -113,8 +113,8 @@
   </div>
 
   <script>
-    // แก้ลิงก์ร้านของจริงตรงนี้ก่อนบันทึก
     const CONTACT = {
+      lineId: "@YOUR_LINE_ID", // ใส่ @ไอดี LINE OA ของร้าน
       lineUrl: "https://line.me/R/ti/p/@YOUR_LINE_ID",
       discordUrl: "https://discord.com/invite/YOUR_DISCORD_INVITE"
     };
@@ -122,13 +122,14 @@
     document.getElementById('line-contact-btn').href = CONTACT.lineUrl;
     document.getElementById('discord-contact-btn').href = CONTACT.discordUrl;
 
+    // แก้ชื่อแพ็กเกจ ราคาขาย (บาท) ต้นทุน (สำหรับคำนวณกำไรในใจ) และป้ายกำกับตรงนี้
     const products = [
-      { name: "เติมเพชร FreeFire 100 เม็ด", price: 35, tag: "ขายดี" },
-      { name: "เติมเพชร FreeFire 310 เม็ด", price: 99, tag: "คุ้มสุด" },
-      { name: "เติมเพชร FreeFire 520 เม็ด", price: 165, tag: "ยอดฮิต" },
-      { name: "เติมเพชร FreeFire 1,060 เม็ด", price: 325, tag: "ประหยัด" },
-      { name: "บัตรรายเดือน FreeFire", price: 299, tag: "แนะนำ" },
-      { name: "บัตรรายสัปดาห์ FreeFire", price: 65, tag: "พร้อมส่ง" }
+      { name: "เติมเพชร FreeFire 100 เม็ด", price: 35, cost: 30, tag: "ขายดี" },
+      { name: "เติมเพชร FreeFire 310 เม็ด", price: 99, cost: 88, tag: "คุ้มสุด" },
+      { name: "เติมเพชร FreeFire 520 เม็ด", price: 165, cost: 148, tag: "ยอดฮิต" },
+      { name: "เติมเพชร FreeFire 1,060 เม็ด", price: 325, cost: 295, tag: "ประหยัด" },
+      { name: "บัตรรายเดือน FreeFire", price: 299, cost: 265, tag: "แนะนำ" },
+      { name: "บัตรรายสัปดาห์ FreeFire", price: 65, cost: 55, tag: "พร้อมส่ง" }
     ];
 
     let selectedProduct = null;
@@ -155,8 +156,8 @@
       if (!selectedProduct) return;
       const uid = document.getElementById('player-uid').value.trim() || "-";
       const text = `สวัสดีครับ สั่งซื้อ ${selectedProduct.name} ราคา ฿${selectedProduct.price} UID: ${uid}`;
-      const lineShareUrl = `https://line.me/R/oaMessage/@YOUR_LINE_ID/?${encodeURIComponent(text)}`;
-      document.getElementById('modal-line-btn').href = CONTACT.lineUrl.includes('@YOUR_LINE_ID') ? lineShareUrl : CONTACT.lineUrl;
+      const lineShareUrl = `https://line.me/R/oaMessage/${encodeURIComponent(CONTACT.lineId)}/?${encodeURIComponent(text)}`;
+      document.getElementById('modal-line-btn').href = lineShareUrl;
       document.getElementById('modal-discord-btn').href = CONTACT.discordUrl;
     }
 
