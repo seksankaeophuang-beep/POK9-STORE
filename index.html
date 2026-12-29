@@ -9,23 +9,23 @@
   <style>
     body {
       font-family: 'Kanit', sans-serif;
-      background-color: #090512;
-      color: #f3e8ff;
+      background-color: #f4f9ff;
+      color: #0f2942;
     }
-    .neon-text {
-      color: #d8b4fe;
-      text-shadow: 0 0 10px #a855f7, 0 0 25px #7e22ce, 0 0 40px #581c87;
+    .ice-title {
+      color: #0369a1;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
-    .neon-border {
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+    .ice-border {
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
     }
-    .neon-btn {
-      background: linear-gradient(90deg, #7e22ce, #a855f7);
-      box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    .ice-btn {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
       transition: transform 0.15s, box-shadow 0.15s;
     }
-    .neon-btn:active {
+    .ice-btn:active {
       transform: scale(0.97);
     }
   </style>
@@ -33,28 +33,28 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- แถบเมนูด้านบน -->
-  <header class="sticky top-0 z-50 bg-[#0d071b]/90 backdrop-blur-md border-b border-purple-500/30">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-sky-200">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="text-2xl font-bold tracking-wide neon-text">POK9 STORE</a>
+      <a href="#" class="text-2xl font-bold tracking-wide ice-title">POK9 STORE</a>
       <div class="flex items-center gap-3 text-sm">
-        <a href="#products" class="text-purple-200 hover:text-white">สินค้า</a>
-        <a href="#topup" class="px-3 py-1.5 rounded-lg neon-btn text-white font-medium">เติมเงิน</a>
+        <a href="#products" class="text-sky-800 hover:text-sky-600 font-medium">สินค้า</a>
+        <a href="#topup" class="px-3 py-1.5 rounded-lg ice-btn text-white font-medium">เติมเงิน</a>
       </div>
     </div>
   </header>
 
   <!-- แบนเนอร์หลัก -->
-  <section class="relative overflow-hidden py-12 px-4 text-center">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.28),_transparent_65%)]"></div>
+  <section class="relative overflow-hidden py-12 px-4 text-center bg-gradient-to-b from-sky-100/80 via-white to-[#f4f9ff]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_65%)]"></div>
     <div class="relative max-w-2xl mx-auto">
-      <span class="inline-block px-3 py-1 rounded-full text-xs bg-purple-950/80 border border-purple-500/40 text-purple-200 mb-3">
+      <span class="inline-block px-3 py-1 rounded-full text-xs bg-white border border-sky-200 text-sky-700 mb-3 shadow-sm">
         เปิดบริการ 24 ชั่วโมง • ส่งไวอัตโนมัติ
       </span>
-      <h1 class="text-4xl sm:text-5xl font-bold neon-text mb-3">POK9 STORE</h1>
-      <p class="text-purple-200/90 text-sm sm:text-base mb-6">
+      <h1 class="text-4xl sm:text-5xl font-bold ice-title mb-3">POK9 STORE</h1>
+      <p class="text-slate-600 text-sm sm:text-base mb-6">
         ศูนย์รวมไอเทมและบริการเกม FreeFire ราคากันเอง รองรับ PromptPay และ TrueMoney Wallet
       </p>
-      <a href="#products" class="inline-block px-6 py-2.5 rounded-xl neon-btn text-white font-semibold">
+      <a href="#products" class="inline-block px-6 py-2.5 rounded-xl ice-btn text-white font-semibold">
         ดูสินค้าทั้งหมด
       </a>
     </div>
@@ -62,8 +62,8 @@
 
   <!-- รายการสินค้า -->
   <main id="products" class="max-w-5xl w-full mx-auto px-4 pb-14 flex-1">
-    <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
-      <span class="w-2 h-6 rounded bg-purple-500 shadow-[0_0_10px_#a855f7]"></span>
+    <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-sky-950">
+      <span class="w-2 h-6 rounded bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.45)]"></span>
       สินค้าแนะนำ
     </h2>
 
@@ -74,53 +74,53 @@
 
   <!-- ช่องทางติดต่อ / เติมเงิน -->
   <section id="topup" class="max-w-5xl w-full mx-auto px-4 pb-12">
-    <div class="rounded-2xl p-6 bg-[#130a24] neon-border text-center">
-      <h3 class="text-lg font-semibold neon-text mb-2">ช่องทางชำระเงิน</h3>
-      <p class="text-sm text-purple-200/80 mb-4">รองรับ PromptPay / โอนธนาคาร / TrueMoney Wallet</p>
-      <button onclick="alert('เชื่อมต่อลิงก์เพจหรือ LINE ร้านของคุณที่นี่')" class="px-5 py-2 rounded-xl neon-btn text-white text-sm font-medium">
+    <div class="rounded-2xl p-6 bg-white ice-border text-center">
+      <h3 class="text-lg font-semibold ice-title mb-2">ช่องทางชำระเงิน</h3>
+      <p class="text-sm text-slate-600 mb-4">รองรับ PromptPay / โอนธนาคาร / TrueMoney Wallet</p>
+      <button onclick="alert('เชื่อมต่อลิงก์เพจหรือ LINE ร้านของคุณที่นี่')" class="px-5 py-2 rounded-xl ice-btn text-white text-sm font-medium">
         ติดต่อแอดมินเพื่อสั่งซื้อ
       </button>
     </div>
   </section>
 
-  <footer class="border-t border-purple-500/20 py-5 text-center text-xs text-purple-300/60">
+  <footer class="border-t border-sky-200 bg-white py-5 text-center text-xs text-slate-500">
     © 2026 POK9 STORE — All Rights Reserved
   </footer>
 
   <!-- หน้าต่างสรุปการสั่งซื้อ (Modal) -->
-  <div id="modal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-[#140b26] neon-border rounded-2xl max-w-sm w-full p-5 text-center">
-      <h3 id="modal-title" class="text-lg font-semibold neon-text mb-2"></h3>
-      <p id="modal-price" class="text-purple-200 mb-4"></p>
+  <div id="modal" class="fixed inset-0 bg-slate-950/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white ice-border rounded-2xl max-w-sm w-full p-5 text-center">
+      <h3 id="modal-title" class="text-lg font-semibold ice-title mb-2"></h3>
+      <p id="modal-price" class="text-slate-600 mb-4"></p>
       <div class="flex gap-2">
-        <button onclick="closeModal()" class="flex-1 py-2 rounded-xl border border-purple-500/40 text-purple-200 text-sm">ปิด</button>
-        <button onclick="alert('ขั้นตอนต่อไป: เชื่อมต่อระบบชำระเงิน / SlipOK')" class="flex-1 py-2 rounded-xl neon-btn text-white text-sm font-medium">ยืนยันสั่งซื้อ</button>
+        <button onclick="closeModal()" class="flex-1 py-2 rounded-xl border border-sky-200 text-sky-800 text-sm">ปิด</button>
+        <button onclick="alert('ขั้นตอนต่อไป: เชื่อมต่อระบบชำระเงิน / SlipOK')" class="flex-1 py-2 rounded-xl ice-btn text-white text-sm font-medium">ยืนยันสั่งซื้อ</button>
       </div>
     </div>
   </div>
 
   <script>
     const products = [
-      { name: "แพ็กเกจเพชร FreeFire (100)", price: 35, tag: "ขายดี" },
-      { name: "แพ็กเกจเพชร FreeFire (310)", price: 99, tag: "คุ้มสุด" },
-      { name: "บัตรรายเดือน / สมาชิก", price: 299, tag: "ยอดฮิต" },
-      { name: "ไอเทมพิเศษ / สกินปืน", price: 150, tag: "ใหม่" },
-      { name: "บริการเติมโค้ด VIP", price: 59, tag: "พร้อมส่ง" },
-      { name: "แพ็กสุ่มไอเทมแรร์", price: 25, tag: "ราคาถูก" }
+      { name: "เติมเพชร FreeFire 100 เม็ด", price: 35, tag: "ขายดี" },
+      { name: "เติมเพชร FreeFire 310 เม็ด", price: 99, tag: "คุ้มสุด" },
+      { name: "เติมเพชร FreeFire 520 เม็ด", price: 165, tag: "ยอดฮิต" },
+      { name: "เติมเพชร FreeFire 1,060 เม็ด", price: 325, tag: "ประหยัด" },
+      { name: "บัตรรายเดือน FreeFire", price: 299, tag: "แนะนำ" },
+      { name: "บัตรรายสัปดาห์ FreeFire", price: 65, tag: "พร้อมส่ง" }
     ];
 
     const list = document.getElementById('product-list');
     list.innerHTML = products.map((p, i) => `
-      <div class="bg-[#130a24] rounded-2xl p-3.5 neon-border flex flex-col justify-between">
+      <div class="bg-white rounded-2xl p-3.5 ice-border flex flex-col justify-between">
         <div>
-          <div class="h-24 rounded-xl bg-gradient-to-br from-purple-900/60 to-fuchsia-950/60 border border-purple-500/20 flex items-center justify-center mb-3">
-            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-950/90 text-purple-200 border border-purple-400/30">${p.tag}</span>
+          <div class="h-24 rounded-xl bg-gradient-to-br from-sky-100 to-cyan-50 border border-sky-200/80 flex items-center justify-center mb-3">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-white text-sky-700 border border-sky-200 font-medium">${p.tag}</span>
           </div>
-          <h3 class="text-sm font-semibold text-white leading-snug mb-1">${p.name}</h3>
+          <h3 class="text-sm font-semibold text-sky-950 leading-snug mb-1">${p.name}</h3>
         </div>
         <div class="mt-2">
-          <div class="text-base font-bold text-purple-300 mb-2">฿${p.price}</div>
-          <button onclick="openModal(${i})" class="w-full py-1.5 rounded-lg neon-btn text-white text-xs font-medium">
+          <div class="text-base font-bold text-sky-600 mb-2">฿${p.price}</div>
+          <button onclick="openModal(${i})" class="w-full py-1.5 rounded-lg ice-btn text-white text-xs font-medium">
             สั่งซื้อ
           </button>
         </div>
