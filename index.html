@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปอป๋อSHOP — ร้านค้าไอเทม FreeFire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #090512;
+      color: #f3e8ff;
+    }
+    .neon-text {
+      color: #d8b4fe;
+      text-shadow: 0 0 10px #a855f7, 0 0 25px #7e22ce, 0 0 40px #581c87;
+    }
+    .neon-border {
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+    }
+    .neon-btn {
+      background: linear-gradient(90deg, #7e22ce, #a855f7);
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .neon-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- แถบเมนูด้านบน -->
+  <header class="sticky top-0 z-50 bg-[#0d071b]/90 backdrop-blur-md border-b border-purple-500/30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold tracking-wide neon-text">ปอป๋อSHOP</a>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="#products" class="text-purple-200 hover:text-white">สินค้า</a>
+        <a href="#topup" class="px-3 py-1.5 rounded-lg neon-btn text-white font-medium">เติมเงิน</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- แบนเนอร์หลัก -->
+  <section class="relative overflow-hidden py-12 px-4 text-center">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.28),_transparent_65%)]"></div>
+    <div class="relative max-w-2xl mx-auto">
+      <span class="inline-block px-3 py-1 rounded-full text-xs bg-purple-950/80 border border-purple-500/40 text-purple-200 mb-3">
+        เปิดบริการ 24 ชั่วโมง • ส่งไวอัตโนมัติ
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-bold neon-text mb-3">ปอป๋อSHOP</h1>
+      <p class="text-purple-200/90 text-sm sm:text-base mb-6">
+        ศูนย์รวมไอเทมและบริการเกม FreeFire ราคากันเอง รองรับ PromptPay และ TrueMoney Wallet
+      </p>
+      <a href="#products" class="inline-block px-6 py-2.5 rounded-xl neon-btn text-white font-semibold">
+        ดูสินค้าทั้งหมด
+      </a>
+    </div>
+  </section>
+
+  <!-- รายการสินค้า -->
+  <main id="products" class="max-w-5xl w-full mx-auto px-4 pb-14 flex-1">
+    <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+      <span class="w-2 h-6 rounded bg-purple-500 shadow-[0_0_10px_#a855f7]"></span>
+      สินค้าแนะนำ
+    </h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="product-list">
+      <!-- การ์ดสินค้าจะถูกสร้างจาก JavaScript ด้านล่าง -->
+    </div>
+  </main>
+
+  <!-- ช่องทางติดต่อ / เติมเงิน -->
+  <section id="topup" class="max-w-5xl w-full mx-auto px-4 pb-12">
+    <div class="rounded-2xl p-6 bg-[#130a24] neon-border text-center">
+      <h3 class="text-lg font-semibold neon-text mb-2">ช่องทางชำระเงิน</h3>
+      <p class="text-sm text-purple-200/80 mb-4">รองรับ PromptPay / โอนธนาคาร / TrueMoney Wallet</p>
+      <button onclick="alert('เชื่อมต่อลิงก์เพจหรือ LINE ร้านของคุณที่นี่')" class="px-5 py-2 rounded-xl neon-btn text-white text-sm font-medium">
+        ติดต่อแอดมินเพื่อสั่งซื้อ
+      </button>
+    </div>
+  </section>
+
+  <footer class="border-t border-purple-500/20 py-5 text-center text-xs text-purple-300/60">
+    © 2026 ปอป๋อSHOP — All Rights Reserved
+  </footer>
+
+  <!-- หน้าต่างสรุปการสั่งซื้อ (Modal) -->
+  <div id="modal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#140b26] neon-border rounded-2xl max-w-sm w-full p-5 text-center">
+      <h3 id="modal-title" class="text-lg font-semibold neon-text mb-2"></h3>
+      <p id="modal-price" class="text-purple-200 mb-4"></p>
+      <div class="flex gap-2">
+        <button onclick="closeModal()" class="flex-1 py-2 rounded-xl border border-purple-500/40 text-purple-200 text-sm">ปิด</button>
+        <button onclick="alert('ขั้นตอนต่อไป: เชื่อมต่อระบบชำระเงิน / SlipOK')" class="flex-1 py-2 rounded-xl neon-btn text-white text-sm font-medium">ยืนยันสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // แก้ไขรายการสินค้าและราคาได้ที่นี่
+    const products = [
+      { name: "แพ็กเกจเพชร FreeFire (100)", price: 35, tag: "ขายดี" },
+      { name: "แพ็กเกจเพชร FreeFire (310)", price: 99, tag: "คุ้มสุด" },
+      { name: "บัตรรายเดือน / สมาชิก", price: 299, tag: "ยอดฮิต" },
+      { name: "ไอเทมพิเศษ / สกินปืน", price: 150, tag: "ใหม่" },
+      { name: "บริการเติมโค้ด VIP", price: 59, tag: "พร้อมส่ง" },
+      { name: "แพ็กสุ่มไอเทมแรร์", price: 25, tag: "ราคาถูก" }
+    ];
+
+    const list = document.getElementById('product-list');
+    list.innerHTML = products.map((p, i) => `
+      <div class="bg-[#130a24] rounded-2xl p-3.5 neon-border flex flex-col justify-between">
+        <div>
+          <div class="h-24 rounded-xl bg-gradient-to-br from-purple-900/60 to-fuchsia-950/60 border border-purple-500/20 flex items-center justify-center mb-3">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-950/90 text-purple-200 border border-purple-400/30">${p.tag}</span>
+          </div>
+          <h3 class="text-sm font-semibold text-white leading-snug mb-1">${p.name}</h3>
+        </div>
+        <div class="mt-2">
+          <div class="text-base font-bold text-purple-300 mb-2">฿${p.price}</div>
+          <button onclick="openModal(${i})" class="w-full py-1.5 rounded-lg neon-btn text-white text-xs font-medium">
+            สั่งซื้อ
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    function openModal(index) {
+      const p = products[index];
+      document.getElementById('modal-title').innerText = p.name;
+      document.getElementById('modal-price').innerText = `ราคา ฿${p.price} บาท`;
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
